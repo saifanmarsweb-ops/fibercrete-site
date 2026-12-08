@@ -40,6 +40,10 @@ npm run deploy
 The app is statically generated, so its incremental cache uses Worker static
 assets and does not require R2 or Durable Object bindings.
 
+For Cloudflare Workers Builds, use `npm run build` as the build command and
+`npx wrangler deploy` as the deploy command. The build script runs the Next.js
+build through OpenNext and creates the bundle that Wrangler deploys.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

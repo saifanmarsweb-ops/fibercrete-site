@@ -1,6 +1,11 @@
 import { defineCloudflareConfig } from '@opennextjs/cloudflare';
 import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache';
 
-export default defineCloudflareConfig({
-  incrementalCache: staticAssetsIncrementalCache,
-});
+const config = {
+  ...defineCloudflareConfig({
+    incrementalCache: staticAssetsIncrementalCache,
+  }),
+  buildCommand: 'next build',
+};
+
+export default config;

@@ -11,8 +11,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "barchip.com", pathname: "/wp-content/uploads/**" },
     ],
   },
-  cacheComponents: true,
-  partialPrefetching: true,
 };
 
 export default nextConfig;

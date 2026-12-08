@@ -16,14 +16,14 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <OfferingsSection />
+      <CertificationsSection />
       <ExpertiseSection />
       <ApplicationsSection />
       <ClientsSection />
       <CompanyStatsSection />
-      <TestimonialsSection />
       <WhySection />
       <MediaSection />
-      <CertificationsSection />
+      <TestimonialsSection />
     </>
   );
 }

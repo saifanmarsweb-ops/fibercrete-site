@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "www.fibercrete.in", pathname: "/images/**" },
-      { protocol: "https", hostname: "barchip.com", pathname: "/wp-content/uploads/**" },
     ],
   },
 };

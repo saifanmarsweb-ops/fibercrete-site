@@ -66,7 +66,7 @@ export default function WhySection() {
         <div className="why-section__intro" data-reveal-group>
           <p className="section-eyebrow section-eyebrow--light" data-reveal>
             <span className="section-eyebrow__mark" aria-hidden="true" />
-            Why Fibercrete
+            Benefits of Fibercrete
           </p>
           <h2 id="why-title" data-reveal>
             Stronger concrete,

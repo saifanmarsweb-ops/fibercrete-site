@@ -7,48 +7,50 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+const applicationsPageHref = 'https://www.fibercrete.in/applications.html';
+
 const applications = [
   {
     number: '01',
     title: 'Paving',
-    description: 'Durable, crack-resistant concrete for roads and hardstanding.',
-    image: 'https://barchip.com/wp-content/uploads/2016/07/Concrete-Paving-with-EPCs-Synthetic-Fibre-Reinforcement-5_web.jpg',
-    href: 'https://barchip.com/fiber-reinforced-concrete-for-paving/',
+    description:
+      'Fibre reinforcement helps control cracking and support post-crack performance in concrete pavements for roads, yards and hardstanding. Fibre type and dosage are selected to suit the pavement design and traffic demands.',
+    image: '/images/applications/Paving.webp',
   },
   {
     number: '02',
     title: 'Mining',
-    description: 'Reliable fibre reinforcement for demanding ground support.',
-    image: 'https://barchip.com/wp-content/uploads/2016/07/mining2.jpg',
-    href: 'https://barchip.com/fiber-shotcrete-reinforcement-mining/',
+    description:
+      'Macro synthetic fibres provide distributed reinforcement in sprayed concrete used for mine development and ground support. They can improve toughness and post-crack behaviour in demanding underground conditions.',
+    image: '/images/applications/Mining.webp',
   },
   {
     number: '03',
     title: 'Flooring',
-    description: 'Consistent performance for industrial and commercial floors.',
-    image: 'https://barchip.com/wp-content/uploads/2026/06/fibre-reinforced-concrete-flooring.jpg',
-    href: 'https://barchip.com/fiber-concrete-reinforcement-tr34-flooring/',
+    description:
+      'Fibre-reinforced concrete is used in industrial and commercial floors to support crack control and post-crack performance. Fibre choice and slab design can be tailored to the expected loads, joint layout and finish.',
+    image: '/images/applications/Flooring.webp',
   },
   {
     number: '04',
     title: 'Precast',
-    description: 'Reinforcement for repeatable, high-quality precast elements.',
-    image: 'https://barchip.com/wp-content/uploads/2016/08/EPC-Synthetic-Fibre-Reinforced-Precast-Concrete-Tunnel-Segments-1.jpg',
-    href: 'https://barchip.com/fiber-reinforced-precast-concrete/',
+    description:
+      'Fibres can simplify reinforcement in selected precast elements, including tunnel segments and drainage products. Consistent batching and fibre distribution support efficient production and repeatable component quality.',
+    image: '/images/applications/Precast.webp',
   },
   {
     number: '05',
     title: 'Shotcrete',
-    description: 'Three-dimensional support for sprayed concrete applications.',
-    image: 'https://barchip.com/wp-content/uploads/2024/02/BarChip-Fibre-Cross-River-Rail-Shotcrete-Lining-2.jpg',
-    href: 'https://barchip.com/fibre-reinforced-shotcrete/',
+    description:
+      'Fibre-reinforced shotcrete places distributed reinforcement throughout sprayed linings and support structures. It can improve toughness and residual capacity, while reducing the need to install mesh in suitable designs.',
+    image: '/images/applications/Shotcrete.webp',
   },
   {
     number: '06',
     title: 'Tunnelling',
-    description: 'Corrosion-free reinforcement for tunnel linings and infrastructure.',
-    image: 'https://barchip.com/wp-content/uploads/2024/10/TUNNELLING.webp',
-    href: 'https://barchip.com/fiber-reinforced-tunnel-linings/',
+    description:
+      "Fibres reinforce tunnel linings and precast segments to help manage cracking and provide post-crack support. Each system is specified to meet the project's design, exposure and performance requirements.",
+    image: '/images/applications/Tunnelling.webp',
   },
 ];
 
@@ -156,7 +158,7 @@ export default function ApplicationsSection() {
           </p>
           <Link
             className="text-link text-link--light applications-section__link"
-            href="https://barchip.com/core-applications-of-macro-synthetic-fibre-reinforced-concrete/"
+            href={applicationsPageHref}
             target="_blank"
             rel="noreferrer"
             data-reveal
@@ -169,7 +171,7 @@ export default function ApplicationsSection() {
           {applications.map((application) => (
             <Link
               className="applications-card"
-              href={application.href}
+              href={applicationsPageHref}
               target="_blank"
               rel="noreferrer"
               aria-label={`Learn about fiber-reinforced concrete for ${application.title}`}

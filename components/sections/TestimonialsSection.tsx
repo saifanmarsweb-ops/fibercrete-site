@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+import { useEffect, useState } from 'react';
 import ArrowIcon from './ArrowIcon';
 
 const testimonials = [
@@ -51,31 +50,37 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const quoteRef = useRef<HTMLElement>(null);
-  const testimonial = testimonials[activeIndex];
+  const [visibleCount, setVisibleCount] = useState(3);
+  const lastIndex = testimonials.length - visibleCount;
 
   useEffect(() => {
-    const quote = quoteRef.current;
-    if (!quote) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const tablet = window.matchMedia(
+      '(min-width: 641px) and (max-width: 1023px)',
+    );
 
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(
-        quote,
-        { autoAlpha: 0, y: 12 },
-        { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' },
+    const updateVisibleCount = () => {
+      const count = desktop.matches ? 3 : tablet.matches ? 2 : 1;
+      setVisibleCount(count);
+      setActiveIndex((index) =>
+        Math.min(index, testimonials.length - count),
       );
-    });
+    };
 
-    return () => media.revert();
-  }, [activeIndex]);
+    updateVisibleCount();
+    desktop.addEventListener('change', updateVisibleCount);
+    tablet.addEventListener('change', updateVisibleCount);
 
-  const showPrevious = () => {
-    setActiveIndex((index) => (index - 1 + testimonials.length) % testimonials.length);
-  };
+    return () => {
+      desktop.removeEventListener('change', updateVisibleCount);
+      tablet.removeEventListener('change', updateVisibleCount);
+    };
+  }, []);
 
-  const showNext = () => {
-    setActiveIndex((index) => (index + 1) % testimonials.length);
+  const changeSlide = (offset: 1 | -1) => {
+    setActiveIndex((index) =>
+      Math.min(lastIndex, Math.max(0, index + offset)),
+    );
   };
 
   return (
@@ -95,21 +100,43 @@ export default function TestimonialsSection() {
         </div>
 
         <div className="testimonial-panel">
-          <figure
-            className="testimonial"
-            id="testimonial-quote"
-            aria-live="polite"
-            ref={quoteRef}
-          >
-            <blockquote>{testimonial.quote}</blockquote>
-            <figcaption>
-              <strong>{testimonial.name}</strong>
-              <span>{testimonial.role}</span>
-            </figcaption>
-          </figure>
+          <div className="testimonial-viewport">
+            <div
+              className="testimonial-track"
+              id="testimonial-cards"
+              style={{
+                transform: `translateX(-${(activeIndex * 100) / testimonials.length}%)`,
+              }}
+            >
+              {testimonials.map((testimonial, index) => (
+                <div
+                  className="testimonial-slide"
+                  key={testimonial.name}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${testimonials.length}`}
+                  aria-hidden={
+                    index < activeIndex || index >= activeIndex + visibleCount
+                  }
+                >
+                  <figure className="testimonial">
+                    <blockquote>{testimonial.quote}</blockquote>
+                    <figcaption>
+                      <strong>{testimonial.name}</strong>
+                      <span>{testimonial.role}</span>
+                    </figcaption>
+                  </figure>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <div className="testimonial-controls">
-            <span className="testimonial-controls__count" aria-hidden="true">
+            <span
+              className="testimonial-controls__count"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               {String(activeIndex + 1).padStart(2, '0')}
               <span> / {String(testimonials.length).padStart(2, '0')}</span>
             </span>
@@ -117,16 +144,18 @@ export default function TestimonialsSection() {
               <button
                 type="button"
                 aria-label="Previous testimonial"
-                aria-controls="testimonial-quote"
-                onClick={showPrevious}
+                aria-controls="testimonial-cards"
+                disabled={activeIndex === 0}
+                onClick={() => changeSlide(-1)}
               >
                 <ArrowIcon />
               </button>
               <button
                 type="button"
                 aria-label="Next testimonial"
-                aria-controls="testimonial-quote"
-                onClick={showNext}
+                aria-controls="testimonial-cards"
+                disabled={activeIndex === lastIndex}
+                onClick={() => changeSlide(1)}
               >
                 <ArrowIcon />
               </button>

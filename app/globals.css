@@ -285,7 +285,8 @@ a {
     padding: clamp(2.5rem, 4vw, 3.5rem) 2rem;
     border-top: 1px solid #e8e9e9;
     border-bottom: 1px solid #e8e9e9;
-    background: radial-gradient(ellipse at 9% 8%, rgba(39, 139, 196, 0.055), transparent 34%), #f6f7f6;
+    /* background: radial-gradient(ellipse at 9% 8%, rgba(39, 139, 196, 0.055), transparent 34%), #f6f7f6; */
+    background-color: #ffffff;
     color: #171d21;
 }
 

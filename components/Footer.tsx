@@ -135,6 +135,15 @@ export default function Footer() {
         <div className="site-footer__bottom" data-reveal-group>
           <span data-reveal>© Fibercrete. All rights reserved.</span>
           <span className="site-footer__bottom-note" data-reveal>Engineered for what&apos;s next.</span>
+          <a
+            className="site-footer__credit"
+            href="https://www.marswebsolution.com/"
+            target="_blank"
+            rel="noreferrer"
+            data-reveal
+          >
+            Design &amp; Developed By Mars Web Solution
+          </a>
         </div>
       </div>
     </footer>

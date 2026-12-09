@@ -861,9 +861,9 @@ a {
     display: grid;
     width: 80px;
     height: 80px;
-    margin-top: 1.5rem;
+    /* margin-top: 1.5rem; */
     place-items: center;
-    border: 1px solid #dfdee8;
+    /* border: 1px solid #dfdee8; */
     border-radius: 50%;
     color: var(--brand);
     transition:
@@ -881,8 +881,8 @@ a {
 }
 
 .expertise-card__icon svg {
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -2838,6 +2838,17 @@ a {
     border-top: 1px solid rgba(255, 255, 255, 0.13);
     color: rgba(255, 255, 255, 0.48);
     font-size: 0.7rem;
+}
+
+.site-footer__credit {
+    color: rgba(255, 255, 255, 0.62);
+    font-weight: 600;
+    text-align: right;
+    transition: color 180ms ease;
+}
+
+.site-footer__credit:hover {
+    color: var(--brand-light);
 }
 
 .back-to-top {

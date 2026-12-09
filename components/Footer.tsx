@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import FooterInquiryForm from './FooterInquiryForm';
 
 const fiberLinks = [
   ['FIBERCRETE FF', 'fibrillate-ff.html'],
@@ -33,30 +34,33 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <section className="site-footer__cta" aria-labelledby="footer-cta-title" data-reveal-group>
-          <div className="site-footer__cta-copy" data-reveal>
-            <p className="site-footer__eyebrow">
-              <span aria-hidden="true" />
-              Have a project in mind?
-            </p>
-            <h2 id="footer-cta-title">
-              Let&apos;s make concrete
-              <span>do more.</span>
-            </h2>
+          <div className="site-footer__cta-left">
+            <div className="site-footer__cta-copy" data-reveal>
+              <p className="site-footer__eyebrow">
+                <span aria-hidden="true" />
+                Have a project in mind?
+              </p>
+              <h2 id="footer-cta-title">
+                Let&apos;s make concrete
+                <span>do more.</span>
+              </h2>
+            </div>
+            <div className="site-footer__cta-action" data-reveal>
+              <p>
+                Tell us what you&apos;re building. We&apos;ll help you find the
+                right fiber solution.
+              </p>
+              <a
+                className="site-footer__cta-link liquid-button"
+                href="https://www.fibercrete.in/contact-us.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Talk to our team</span> <ArrowIcon />
+              </a>
+            </div>
           </div>
-          <div className="site-footer__cta-action" data-reveal>
-            <p>
-              Tell us what you&apos;re building. We&apos;ll help you find the
-              right fiber solution.
-            </p>
-            <a
-              className="site-footer__cta-link liquid-button"
-              href="https://www.fibercrete.in/contact-us.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>Talk to our team</span> <ArrowIcon />
-            </a>
-          </div>
+          <FooterInquiryForm />
           <span className="site-footer__watermark" aria-hidden="true">
             F
           </span>

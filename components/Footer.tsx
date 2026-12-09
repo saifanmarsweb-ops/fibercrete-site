@@ -131,9 +131,6 @@ export default function Footer() {
         <div className="site-footer__bottom" data-reveal-group>
           <span data-reveal>© Fibercrete. All rights reserved.</span>
           <span className="site-footer__bottom-note" data-reveal>Engineered for what&apos;s next.</span>
-          <a href="#top" data-reveal>
-            Back to top <span aria-hidden="true">↑</span>
-          </a>
         </div>
       </div>
     </footer>

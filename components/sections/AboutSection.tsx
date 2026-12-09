@@ -47,7 +47,7 @@ export default function AboutSection() {
           </p>
           <a
             className="about-section__legacy"
-            href="https://www.kalyanipolymers.com/"
+            href="#"
             target="_blank"
             rel="noreferrer"
             data-reveal
@@ -64,20 +64,22 @@ export default function AboutSection() {
         <div className="about-section__visual" data-reveal-group>
           <div className="about-section__image-frame" data-reveal>
             <Image
-              src="/images/fibercrete-about.jpg"
-              alt="Fibercrete materials and concrete construction"
-              fill
+              src="/images/aboutimage2.png"
+              alt="A comparison of salt in food and fibers in concrete, beside a concrete plant"
+              width={1024}
+              height={986}
               priority={false}
               sizes="(max-width: 900px) 100vw, (max-width: 1000px) 48vw, 34vw"
               className="about-section__image"
             />
-            <div className="about-section__image-shade" aria-hidden="true" />
+          </div>
+          <div className="about-section__image-copy">
             <span className="about-section__image-label">
               Reinforcement, reimagined
             </span>
-            <span className="about-section__image-caption">
+            <p className="about-section__image-caption">
               Advanced fibers. Stronger foundations.
-            </span>
+            </p>
           </div>
           <span className="about-section__visual-note">
             ENGINEERED FOR THE LONG VIEW

@@ -18,6 +18,13 @@ const products = [
     image: 'product-img2.jpg',
     href: 'fibrillate-mf.html',
     alt: 'Fibercrete MF monofilament fiber product',
+  },{
+    name: 'FIBERCRETE — WF',
+    type: 'Waved Micro Fiber',
+    tagline: 'Mega reinfocercement.',
+    image: 'product-img3.jpg',
+    href: 'fibercrete-wf.html',
+    alt: 'Fibercrete FF fibrillated fiber product',
   },
 ];
 
@@ -26,30 +33,31 @@ export default function OfferingsSection() {
     <section className="offerings-section" id="offerings" aria-labelledby="offerings-title">
       <div className="offerings-section__inner">
         <div className="offerings-section__intro" data-reveal-group>
-          <p className="section-eyebrow section-eyebrow--light" data-reveal>
-            <span className="section-eyebrow__mark" aria-hidden="true" />
-            Our offerings
-          </p>
-          <h2 id="offerings-title" data-reveal>
-            Your ideas.
-            <span>Our expertise.</span>
-          </h2>
-          <p className="offerings-section__description" data-reveal>
-            A considered range of fiber solutions, engineered for the demands of
-            modern concrete.
-          </p>
-          <Link
-            className="text-link text-link--light"
-            href="https://www.fibercrete.in/contact-us.html"
-            target="_blank"
-            rel="noreferrer"
-            data-reveal
-          >
-            Find the right fiber <ArrowIcon />
-          </Link>
-          <span className="offerings-section__count" data-reveal>
-            STRONG / SOLUTIONS
-          </span>
+          <div className="offerings-section__heading">
+            <p className="section-eyebrow section-eyebrow--light" data-reveal>
+              <span className="section-eyebrow__mark" aria-hidden="true" />
+              Our offerings
+            </p>
+            <h2 id="offerings-title" data-reveal>
+              Your ideas.
+              <span>Our expertise.</span>
+            </h2>
+          </div>
+          <div className="offerings-section__content">
+            <p className="offerings-section__description" data-reveal>
+              A considered range of fiber solutions, engineered for the demands
+              of modern concrete.
+            </p>
+            <Link
+              className="text-link text-link--light"
+              href="https://www.fibercrete.in/contact-us.html"
+              target="_blank"
+              rel="noreferrer"
+              data-reveal
+            >
+              Find the right fiber <ArrowIcon />
+            </Link>
+          </div>
         </div>
 
         <div className="offerings-section__list">

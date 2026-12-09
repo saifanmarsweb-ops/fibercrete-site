@@ -1,9 +1,11 @@
 import AboutSection from '@/components/sections/AboutSection';
+import AppScrollSection from '@/components/sections/AppScrollSection';
 import ApplicationsSection from '@/components/sections/ApplicationsSection';
 import CertificationsSection from '@/components/sections/CertificationsSection';
 import ClientsSection from '@/components/sections/ClientsSection';
 import CompanyStatsSection from '@/components/sections/CompanyStatsSection';
 import ExpertiseSection from '@/components/sections/ExpertiseSection';
+import FaqSection from '@/components/sections/FaqSection';
 import HeroSection from '@/components/sections/HeroSection';
 import MediaSection from '@/components/sections/MediaSection';
 import OfferingsSection from '@/components/sections/OfferingsSection';
@@ -18,12 +20,12 @@ export default function Home() {
       <OfferingsSection />
       <CertificationsSection />
       <ExpertiseSection />
-      <ApplicationsSection />
+      <AppScrollSection />
       <ClientsSection />
       <CompanyStatsSection />
-      <WhySection />
       <MediaSection />
       <TestimonialsSection />
+      <FaqSection />
     </>
   );
 }

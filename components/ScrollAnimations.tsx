@@ -15,7 +15,10 @@ export default function ScrollAnimations() {
       groups.forEach(group => {
         if (group.getBoundingClientRect().top <= window.innerHeight * 0.88) return;
 
-        const targets = group.querySelectorAll<HTMLElement>('[data-reveal]');
+        const targets = Array.from(
+          group.querySelectorAll<HTMLElement>('[data-reveal]'),
+        );
+        if (group.matches('[data-reveal]')) targets.unshift(group);
         if (!targets.length) return;
 
         gsap.fromTo(

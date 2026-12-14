@@ -10,15 +10,17 @@ import HeroSection from '@/components/sections/HeroSection';
 import MediaSection from '@/components/sections/MediaSection';
 import OfferingsSection from '@/components/sections/OfferingsSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
+import HeroBanner from '@/components/sections/HeroBanner';
 import WhySection from '@/components/sections/WhySection';
 
 export default function Home() {
   return (
     <>
-      <HeroSection />
+      <HeroBanner />
       <AboutSection />
       <OfferingsSection />
       <CertificationsSection />
+      <HeroSection />
       <ExpertiseSection />
       <AppScrollSection />
       <ClientsSection />

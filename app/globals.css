@@ -115,6 +115,13 @@ a {
     backdrop-filter: blur(20px);
 }
 
+@media (max-width: 1279px) {
+    .site-header {
+        position: sticky;
+        top: 0;
+    }
+}
+
 /* Homepage hero section */
 .video-hero {
     position: relative;

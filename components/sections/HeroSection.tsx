@@ -15,8 +15,8 @@ export default function HeroSection() {
       >
         <source src="/banner-video.mp4" type="video/mp4" />
       </video>
-      <div className="video-hero__overlay" aria-hidden="true" />
-      <div className="video-hero__content">
+      <div className="video-hero__overlay hidden" aria-hidden="true" />
+      <div className="video-hero__content hidden">
         <p className="video-hero__eyebrow">
           <span className="video-hero__eyebrow-line" aria-hidden="true" />
           Advanced concrete fiber technology
@@ -34,7 +34,7 @@ export default function HeroSection() {
         </Link>
       </div>
       <a
-        className="video-hero__scroll"
+        className="video-hero__scroll !hidden"
         href="#about"
         aria-label="Scroll to About Fibercrete"
       >
